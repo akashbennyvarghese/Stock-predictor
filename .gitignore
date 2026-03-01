@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+venv/
+.venv/
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Models (large files — store in S3 or artifact registry)
+backend/models/
+*.h5
+*.keras
+*.pkl
+*.npy
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env
+.npm/
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+*.env.local

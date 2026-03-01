@@ -1,0 +1,37 @@
+# ─── Web Framework ────────────────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# ─── Rate Limiting ────────────────────────────────────────────────────────────
+slowapi==0.1.9
+
+# ─── Settings & Validation ───────────────────────────────────────────────────
+pydantic==2.7.1
+pydantic-settings==2.2.1
+python-dotenv==1.0.1
+
+# ─── Data Ingestion ──────────────────────────────────────────────────────────
+yfinance==0.2.38
+requests==2.31.0
+httpx==0.27.0
+
+# ─── Data Processing ─────────────────────────────────────────────────────────
+pandas==2.2.2
+numpy==1.26.4
+
+# ─── Machine Learning ────────────────────────────────────────────────────────
+scikit-learn==1.4.2
+joblib==1.4.2
+
+# ─── Deep Learning ───────────────────────────────────────────────────────────
+tensorflow==2.16.1
+# Alternatively for lighter deploy: tensorflow-cpu==2.16.1
+
+# ─── Optional: Redis Caching ─────────────────────────────────────────────────
+# redis==5.0.4
+# aioredis==2.0.1
+
+# ─── Optional: PostgreSQL ─────────────────────────────────────────────────────
+# asyncpg==0.29.0
+# sqlalchemy==2.0.30

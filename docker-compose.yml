@@ -1,0 +1,85 @@
+version: "3.9"
+
+services:
+  # ─── FastAPI Backend ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stock-predictor-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist trained models between container restarts
+      - model-data:/app/models
+    environment:
+      - APP_ENV=production
+      - LOG_LEVEL=INFO
+      - MODEL_DIR=/app/models
+      - ALLOWED_ORIGINS=http://localhost:3000,http://localhost:80,http://frontend
+      # Optional: - ALPHA_VANTAGE_API_KEY=${ALPHA_VANTAGE_API_KEY}
+      # Optional: - REDIS_URL=redis://redis:6379/0
+      # Optional: - DATABASE_URL=postgresql://postgres:password@db:5432/stocks
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - stock-net
+
+  # ─── React Frontend ──────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:8000
+    container_name: stock-predictor-ui
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - stock-net
+
+  # ─── Optional: Redis Cache ────────────────────────────────────────────────────
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: stock-redis
+  #   restart: unless-stopped
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis-data:/data
+  #   networks:
+  #     - stock-net
+
+  # ─── Optional: PostgreSQL Logging ─────────────────────────────────────────────
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: stock-db
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: stocks
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: password
+  #   volumes:
+  #     - pg-data:/var/lib/postgresql/data
+  #   networks:
+  #     - stock-net
+
+volumes:
+  model-data:
+  # redis-data:
+  # pg-data:
+
+networks:
+  stock-net:
+    driver: bridge
